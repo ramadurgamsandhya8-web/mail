@@ -2,6 +2,7 @@ name: Send Mail Every 5 Minutes
 
 on:
   workflow_dispatch:
+
   schedule:
     - cron: '*/5 * * * *'
 
@@ -21,14 +22,34 @@ jobs:
           password = os.environ["MAIL_PASSWORD"]
           receiver = os.environ["TO_EMAIL"]
 
-          msg = MIMEText("Cron Job Running Every 5 Minutes")
-          msg["Subject"] = "GitHub Cron Job Alert"
+          body = """
+          Hello Sandhya,
+
+          This is an automated email notification from GitHub Actions.
+
+          Your Cron Job workflow is running successfully every 5 minutes.
+
+          Workflow Details:
+          - Platform: GitHub Actions
+          - Trigger: Scheduled Cron Job
+          - Frequency: Every 5 Minutes
+          - Status: Success
+
+          Regards,
+          GitHub Actions Automation
+          """
+
+          msg = MIMEText(body)
+
+          msg["Subject"] = "Automated Cron Job Notification"
           msg["From"] = sender
           msg["To"] = receiver
 
           with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
               server.login(sender, password)
               server.sendmail(sender, receiver, msg.as_string())
+
+          print("Email sent successfully")
           EOF
         env:
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
