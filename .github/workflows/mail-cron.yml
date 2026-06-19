@@ -1,10 +1,11 @@
-name: Send Mail Every 5 Minutes
+
+name: Send Mail Every 15 Minutes
 
 on:
   workflow_dispatch:
 
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
 
 jobs:
   send-mail:
@@ -27,12 +28,12 @@ jobs:
 
           This is an automated email notification from GitHub Actions.
 
-          Your Cron Job workflow is running successfully every 5 minutes.
+          Your Cron Job workflow is running successfully.
 
           Workflow Details:
           - Platform: GitHub Actions
           - Trigger: Scheduled Cron Job
-          - Frequency: Every 5 Minutes
+          - Frequency: Every 15 Minutes
           - Status: Success
 
           Regards,
