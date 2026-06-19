@@ -1,0 +1,36 @@
+name: Send Mail Every 5 Minutes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+jobs:
+  send-mail:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Email
+        run: |
+          python - <<EOF
+          import smtplib
+          from email.mime.text import MIMEText
+          import os
+
+          sender = os.environ["MAIL_USERNAME"]
+          password = os.environ["MAIL_PASSWORD"]
+          receiver = os.environ["TO_EMAIL"]
+
+          msg = MIMEText("Cron Job Running Every 5 Minutes")
+          msg["Subject"] = "GitHub Cron Job Alert"
+          msg["From"] = sender
+          msg["To"] = receiver
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+              server.login(sender, password)
+              server.sendmail(sender, receiver, msg.as_string())
+          EOF
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
