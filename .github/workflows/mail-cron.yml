@@ -2,7 +2,7 @@
 name: Send Mail Every 15 Minutes
 
 on:
-  # workflow_dispatch:
+  workflow_dispatch:
 
   schedule:
     - cron: '*/15 * * * *'
